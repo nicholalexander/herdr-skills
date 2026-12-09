@@ -1,0 +1,6 @@
+{
+  "name": "herdr-skills",
+  "version": "0.1.0",
+  "description": "Herdr workspace layouts, pane rotation and a SessionStart hook that tells the agent it is running inside Herdr.",
+  "license": "MIT"
+}

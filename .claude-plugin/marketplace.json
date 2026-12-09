@@ -1,0 +1,14 @@
+{
+  "name": "herdr-skills",
+  "description": "Personal Herdr skills and hooks for coding agents.",
+  "owner": {
+    "name": "herdr-skills"
+  },
+  "plugins": [
+    {
+      "name": "herdr-skills",
+      "description": "Herdr workspace layouts, pane rotation and a Herdr context hook.",
+      "source": "./"
+    }
+  ]
+}

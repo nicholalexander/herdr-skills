@@ -1,0 +1,16 @@
+{
+  "description": "Tells the agent at session start that it is running inside Herdr. Silent outside Herdr.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/herdr-context.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
