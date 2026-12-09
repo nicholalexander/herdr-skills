@@ -23,7 +23,7 @@ agent dashboard in its right-hand pane. maremma lives in its own repo, expected 
 ### Claude Code (plugin: skill + hook)
 
 ```
-/plugin marketplace add <github-user>/herdr-skills
+/plugin marketplace add nicholalexander/herdr-skills
 /plugin install herdr-skills@herdr-skills
 ```
 
@@ -33,7 +33,7 @@ entry, or the context is injected twice.
 ### Any agent that reads SKILL.md folders
 
 ```sh
-git clone https://github.com/<github-user>/herdr-skills.git
+git clone https://github.com/nicholalexander/herdr-skills.git
 cd herdr-skills
 ./install.sh                    # copies into ~/.claude/skills
 ./install.sh ~/.codex/skills    # or another agent's skills directory
