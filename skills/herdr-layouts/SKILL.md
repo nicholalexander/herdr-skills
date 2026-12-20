@@ -15,9 +15,10 @@ Some Herdr commands move the user's keyboard focus and switch the space they are
 viewing, so their keystrokes land in the wrong pane without warning. Observed with
 Herdr 0.9.x:
 
-- Move focus: `herdr pane zoom <pane> --on`, `herdr pane swap`.
-- Did not move focus: `pane close`, `pane rename`, `pane run`, `pane read`,
-  `pane report-agent`, and `pane split` / `workspace create` with `--no-focus`.
+- Move focus: `herdr pane zoom <pane> --on`, `herdr pane swap`, and `herdr pane close`
+  (closing a pane in another space switched the user's view to that space).
+- Did not move focus: `pane rename`, `pane run`, `pane read`, `pane report-agent`,
+  and `pane split` / `workspace create` with `--no-focus`.
 
 Before any command that may move focus, record `focused_workspace_id` and
 `focused_pane_id` from `herdr api snapshot` (under `.result.snapshot`). Afterwards,
