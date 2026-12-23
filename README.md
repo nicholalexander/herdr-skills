@@ -5,7 +5,8 @@ terminal workspace manager for agents.
 
 | Piece | What it does |
 |---|---|
-| `skills/herdr-layouts` | Default project layout (Claude full height left, two shells right, modelled on the `plainstep` space), pane rotation clockwise / counter-clockwise, focus-safety rules, and the controlplane space with its `maremma` dashboard (required; see below). |
+| `skills/herdr-layouts` | Opening, closing, renaming and laying out spaces: the default project layout (Claude full height left, two shells right, modelled on the `plainstep` space), runs the user can watch, resetting a stuck pane, pane rotation, focus-safety rules, and the controlplane space with its `maremma` dashboard (required; see below). |
+| `skills/herdr-layouts/scripts/space.py` | `list`, `new` and `close` for spaces, Python stdlib. Never takes the user's focus, never answers a startup dialog, and refuses to close a space that still has something running or that it is called from. |
 | `hooks/herdr-context.sh` | SessionStart hook: tells the agent it is inside Herdr (pane/tab/workspace IDs, detach keys, destructive commands). Silent outside Herdr. |
 
 Herdr's own CLI skill is not vendored here; agents get it from `herdr --skill`, so it
@@ -47,6 +48,6 @@ and feed its stdout into context.
 ## Tests
 
 ```sh
-sh tests/run.sh
+sh tests/run.sh                 # includes tests/test_space.py, against a fake herdr
 claude plugin validate .
 ```

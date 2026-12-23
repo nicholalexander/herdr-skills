@@ -37,8 +37,13 @@ cmp -s "$tmp/a/herdr-layouts/SKILL.md" "$repo/skills/herdr-layouts/SKILL.md" && 
 sh "$repo/install.sh" --link "$tmp/b" >/dev/null
 [ -L "$tmp/b/herdr-layouts" ] && [ -f "$tmp/b/herdr-layouts/SKILL.md" ] && ok "install --link symlinks" || bad "install --link symlinks"
 
+# The space helper, against a fake herdr.
+if out="$(python3 -B -m unittest "$repo/tests/test_space.py" 2>&1)"; then ok "space.py"; else
+  bad "space.py"; echo "$out"; fi
+[ -x "$tmp/a/herdr-layouts/scripts/space.py" ] && ok "install includes scripts" || bad "install includes scripts"
+
 # No personal paths leak into the package.
-if grep -rn '/Users/' "$repo" --include='*.md' --include='*.json' --include='*.sh' | grep -v '^.*tests/run.sh'; then
+if grep -rn '/Users/' "$repo" --include='*.md' --include='*.json' --include='*.sh' --include='*.py' | grep -v '^.*tests/run.sh'; then
   bad "no absolute home paths"; else ok "no absolute home paths"; fi
 
 exit $fail
